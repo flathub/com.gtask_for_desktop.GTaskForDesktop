@@ -7,6 +7,7 @@ sdk-extensions:
   - org.freedesktop.Sdk.Extension.openjdk25
 
 command: launch.sh
+rename-icon: icon_256x256
 
 finish-args:
   - --share=ipc
@@ -35,12 +36,11 @@ modules:
       - install -Dm755 flatpak-launch.sh /app/bin/launch.sh
 
       # Install desktop integration files.
-      - install -Dm644 com.gtask_for_desktop.GTaskForDesktop.desktop /app/share/applications/com.gtask_for_desktop.GTaskForDesktop.desktop
-      - install -Dm644 com.gtask_for_desktop.GTaskForDesktop.metainfo.xml /app/share/metainfo/com.gtask_for_desktop.GTaskForDesktop.metainfo.xml
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications/
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo/
 
       # Install application icons.
-      - install -Dm644 icon_48x48.png /app/share/icons/hicolor/48x48/apps/com.gtask_for_desktop.GTaskForDesktop.png
-      - install -Dm644 icon_256x256.png /app/share/icons/hicolor/256x256/apps/com.gtask_for_desktop.GTaskForDesktop.png
+      - install -Dm644 icon_256x256.png -t /app/share/icons/hicolor/256x256/apps/
 
     sources:
      - type: archive
